@@ -1,3 +1,3 @@
 ﻿# Ramp-up
 
-Ejercicio 1: practicando ramas
+En esta carpeta se irán agregando los ejercicios resueltos de la plataforma "Exercism".
