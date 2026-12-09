@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from database import get_connection, crear_tabla, subir_csv
 
 app = FastAPI()
@@ -33,4 +33,16 @@ def get_propiedades(tipo: str | None = None, estado: str | None = None):
         filas = cursor.fetchall()
         return [dict(fila) for fila in filas]
     finally:
+        conn.close()
+
+@app.get("/propiedades/{id_propiedad}")
+def obtener_propiedad(id_propiedad: int):
+    conn = get_connection()
+    try:
+        cursor = conn.execute("SELECT * FROM propiedades WHERE id = ?", (id_propiedad, ))
+        fila = cursor.fetchone()
+        if fila is None: 
+            raise HTTPException(status_code=404, detail="Propiedad no encontrada")
+        return dict(fila)
+    finally: 
         conn.close()
