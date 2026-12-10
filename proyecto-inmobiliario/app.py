@@ -11,7 +11,7 @@ def inicio():
     return {"mensaje": "API inmobiliaria funcionando"}
 
 @app.get("/propiedades")
-def get_propiedades(tipo: str | None = None, estado: str | None = None):
+def obtener_propiedades(tipo: str | None = None, estado: str | None = None):
     query = "SELECT * FROM propiedades"
     parametros: list[str] = []
     condiciones: list[str] = []
@@ -35,8 +35,30 @@ def get_propiedades(tipo: str | None = None, estado: str | None = None):
     finally:
         conn.close()
 
+@app.get("/propiedades/resumen")
+def resumen():
+    conn = get_connection()
+    try:
+        query_1 = conn.execute("SELECT COUNT(*) as total, AVG(precio) as promedio FROM propiedades")
+        total_propiedades = query_1.fetchone()
+        query_2 = conn.execute("SELECT tipo, COUNT(*) as cantidad FROM propiedades GROUP BY tipo")
+        total_tipo = query_2.fetchall()
+        por_tipo = { fila["tipo"]: fila["cantidad"] for fila in total_tipo}
+        query_3 = conn.execute("SELECT estado, COUNT(*) as cantidad FROM propiedades GROUP BY estado")
+        total_estado = query_3.fetchall()
+        por_estado = { fila["estado"]: fila["cantidad"] for fila in total_estado}
+
+        return {
+            "total": total_propiedades["total"],
+            "promedio": round(total_propiedades["promedio"], 2),
+            "por_tipo": por_tipo,
+            "por_estado": por_estado
+        }
+    finally: 
+        conn.close()
+
 @app.get("/propiedades/{id_propiedad}")
-def obtener_propiedad(id_propiedad: int):
+def obtener_propiedad_id(id_propiedad: int):
     conn = get_connection()
     try:
         cursor = conn.execute("SELECT * FROM propiedades WHERE id = ?", (id_propiedad, ))
@@ -46,3 +68,4 @@ def obtener_propiedad(id_propiedad: int):
         return dict(fila)
     finally: 
         conn.close()
+
