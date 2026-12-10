@@ -1,10 +1,20 @@
 from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
 from database import get_connection, crear_tabla, subir_csv
 
 app = FastAPI()
 
+
 crear_tabla()
 subir_csv()
+
+class PropiedadNueva(BaseModel):
+    nombre: str
+    tipo: str
+    precio: float
+    superficie_m2: float
+    ciudad: str
+    estado: str
 
 @app.get("/")
 def inicio():
@@ -69,3 +79,20 @@ def obtener_propiedad_id(id_propiedad: int):
     finally: 
         conn.close()
 
+@app.post("/propiedades", status_code=201)
+def crear_propiedad(propiedad: PropiedadNueva):
+    conn = get_connection()
+
+    try:
+        cursor = conn.execute("INSERT INTO propiedades (nombre, tipo, precio, superficie_m2, ciudad, estado) VALUES (?, ?, ?, ?, ?, ?)", 
+                              (propiedad.nombre, 
+                               propiedad.tipo, 
+                               propiedad.precio, 
+                               propiedad.superficie_m2, 
+                               propiedad.ciudad, 
+                               propiedad.estado))
+        conn.commit()
+        nuevo_id = cursor.lastrowid
+        return {"id": nuevo_id, **propiedad.model_dump()}
+    finally: 
+        conn.close()
