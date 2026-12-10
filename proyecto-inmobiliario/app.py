@@ -4,7 +4,6 @@ from database import get_connection, crear_tabla, subir_csv
 
 app = FastAPI()
 
-
 crear_tabla()
 subir_csv()
 
@@ -51,10 +50,10 @@ def resumen():
     try:
         query_1 = conn.execute("SELECT COUNT(*) as total, AVG(precio) as promedio FROM propiedades")
         total_propiedades = query_1.fetchone()
-        query_2 = conn.execute("SELECT tipo, COUNT(*) as cantidad FROM propiedades GROUP BY tipo")
+        query_2 = conn.execute("SELECT LOWER(tipo) as tipo, COUNT(*) as cantidad FROM propiedades GROUP BY LOWER(tipo)")
         total_tipo = query_2.fetchall()
         por_tipo = { fila["tipo"]: fila["cantidad"] for fila in total_tipo}
-        query_3 = conn.execute("SELECT estado, COUNT(*) as cantidad FROM propiedades GROUP BY estado")
+        query_3 = conn.execute("SELECT LOWER(estado) as estado, COUNT(*) as cantidad FROM propiedades GROUP BY LOWER(estado)")
         total_estado = query_3.fetchall()
         por_estado = { fila["estado"]: fila["cantidad"] for fila in total_estado}
 
