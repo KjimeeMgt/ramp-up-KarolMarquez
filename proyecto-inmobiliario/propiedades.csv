@@ -1,0 +1,11 @@
+id,nombre,tipo,precio,superficie_m2,ciudad,estado
+1,Casa Los Pinos,casa,185000,120,Queretaro,disponible
+2,Lote Vista Norte,lote,45000,300,Queretaro,disponible
+3,Depto Central 302,departamento,98000,65,CDMX,vendido
+4,Casa Las Flores,casa,210000,140,Monterrey,disponible
+5,Lote Industrial 7,lote,120000,800,Monterrey,reservado
+6,Depto Roma 12,departamento,135000,70,CDMX,disponible
+7,Casa Jardines,casa,165000,110,Puebla,vendido
+8,Lote Esquina B,lote,38000,250,Puebla,disponible
+9,Depto Polanco 5,departamento,310000,90,CDMX,disponible
+10,Casa Colonial,casa,195000,130,Queretaro,reservado
